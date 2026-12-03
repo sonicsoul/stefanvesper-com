@@ -2,7 +2,7 @@
   {
     "company": "PBS Software GmbH, Bensheim",
     "role": "Software-Entwickler (Frontend, SAP UI5)",
-    "period": "11/2025 – heute",
+    "period": "11/2025 – 10/2026",
     "type": "Vollzeit",
     "description": "Entwicklung und Weiterentwicklung im Frontend SAP-basierter Unternehmenslösungen mit SAP UI5 (TypeScript / JavaScript, MVC-Pattern). Arbeit im internationalen, interdisziplinären Team.",
     "skills": ["SAP UI5", "TypeScript", "JavaScript", "MVC"]
@@ -10,7 +10,7 @@
   {
     "company": "Hessischer Rundfunk, Frankfurt am Main",
     "role": "Frontend-Entwickler",
-    "period": "07/2019 – 12/2025",
+    "period": "07/2019 – 07/2025",
     "type": "Vollzeit",
     "description": "Mitverantwortung für den vollständigen Relaunch des Webangebots der ARD-Anstalt Hessischer Rundfunk (Millionen-Reichweite, Nachrichten- und Mediathek-Plattform). Aufbau und Pflege eines unternehmensweiten Design Systems mit Storybook. Modernisierung des Legacy-Stacks durch AlpineJS und Tailwind CSS. Integration mit Backend-Services und Headless-CMS. Migration der Build- und Deploy-Pipeline von Jenkins auf GitLab CI/CD.",
     "skills": ["TypeScript", "React", "Storybook", "AlpineJS", "Tailwind CSS", "GitLab CI/CD", "Scrum", "Kanban"]
