@@ -296,30 +296,35 @@ const navItems: NavItem[] = [
     });
   });
 
-  //highlight section by observing visible one on the screen by 50%
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
+  // Highlight active nav link based on scroll position
+  function updateActiveNavLink() {
+    const sections = Array.from(document.querySelectorAll("section[id]")) as HTMLElement[];
     const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.1, rootMargin: "-20% 0px -70% 0px" };
+    const triggerPoint = window.innerHeight * 0.35;
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
+    let currentId = '';
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      // Section is active when its top has passed the trigger point
+      // or when we're inside it (top above trigger, bottom still visible)
+      if (rect.top <= triggerPoint && rect.bottom > 0) {
+        currentId = section.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${currentId}`) {
+        link.classList.add("active");
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateActiveNavLink();
   });
+
+  window.addEventListener("scroll", updateActiveNavLink, { passive: true });
 </script>
 
